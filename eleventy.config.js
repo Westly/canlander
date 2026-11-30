@@ -21,6 +21,8 @@ export default function (eleventyConfig) {
     }
     return [...groups.entries()].sort((a, b) => b[0] - a[0]).map(([points, cards]) => ({ points, cards }));
   });
+  eleventyConfig.addFilter("minPoints", (list, n) => (list || []).filter((c) => c.points >= n));
+  eleventyConfig.addFilter("numWord", (n) => ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"][n] ?? String(n));
   eleventyConfig.addFilter("pips", (colors) => String(colors || "").split(""));
   eleventyConfig.addFilter("relDate", (d) => {
     const dt = new Date(d);

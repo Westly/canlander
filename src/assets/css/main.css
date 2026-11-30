@@ -497,7 +497,7 @@ a.ticker__v:hover { color: var(--brass-hi); }
 .hook__text > p:not(.hook__n) { color: var(--parchment-2); }
 
 /* Price list --------------------------------------------------------------- */
-.pricelist__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.4rem); margin-top: 2.75rem; }
+.pricelist__row { display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.4rem); margin-top: 2.75rem; }
 .pricelist__card { text-decoration: none; color: inherit; display: block; transition: transform .3s var(--ease); }
 .pricelist__card:hover { transform: translateY(-6px); color: var(--brass-hi); }
 .pricelist__name { display: block; margin-top: .8rem; font-family: var(--serif); font-size: .92rem; line-height: 1.25; text-align: center; color: var(--parchment-2); }
@@ -610,7 +610,7 @@ a.ticker__v:hover { color: var(--brass-hi); }
   .directory__head { position: static; }
   .colophon__grid { grid-template-columns: 1fr 1fr; }
   .colophon__lead { grid-column: 1 / -1; }
-  .pricelist__row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pricelist__row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .carousel__track { grid-auto-columns: calc((100% - 1.25rem) / 2); }
   .deckgrid { grid-template-columns: 1fr 1fr; }
   .section__head--split { grid-template-columns: 1fr; }

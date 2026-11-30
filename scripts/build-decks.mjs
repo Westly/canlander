@@ -18,6 +18,11 @@ const read = (p, fallback) => (existsSync(new URL(p, root)) ? JSON.parse(readFil
 const raw = read("scripts/moxfield-raw.json", null);
 if (!raw) { console.error("No scripts/moxfield-raw.json yet. Run scripts/moxfield-snapshot.js in your browser first."); process.exit(1); }
 const points = Object.fromEntries(read("src/_data/points.json").list.map((c) => [c.name, c.points]));
+const BUDGET = read("src/_data/points.json").budget || 10;
+// Moxfield's own points total ("pts") reflects the list Moxfield used on snapshot day. If the
+// points list changed since the snapshot, scripts/moxfield-raw.json can carry that older list as
+// "pointsAtSnapshot" so totals are re-based on today's list. A fresh snapshot drops it.
+const pointsAtSnapshot = raw.pointsAtSnapshot || points;
 const prevFile = read("src/_data/decks.json", { decks: [], authors: {} });
 const previous = Object.fromEntries((prevFile.decks || []).map((d) => [d.id, d]));
 previous.__authors = prevFile.authors || {};
@@ -100,7 +105,9 @@ const decks = raw.decks.map((d) => {
   }
   const pointed = (d.cards || []).filter((c) => points[c]).sort((a, b) => points[b] - points[a] || a.localeCompare(b));
   const sum = pointed.reduce((s, c) => s + points[c], 0);
-  const total = Number.isFinite(d.pts) ? d.pts : sum;
+  // Pointed cards the snapshot didn't capture by name (shown as "+N more").
+  const capturedThen = (d.cards || []).reduce((s, c) => s + (pointsAtSnapshot[c] || 0), 0);
+  const total = Number.isFinite(d.pts) ? sum + Math.max(0, d.pts - capturedThen) : sum;
   const spend = pointed.map((c) => `${c} ${points[c]}`);
   if (total > sum) spend.push(`+${total - sum} more`);
 
@@ -129,7 +136,10 @@ const decks = raw.decks.map((d) => {
   };
 });
 
-decks.splice(0, decks.length, ...decks.filter(Boolean));
+// Hide decks that are over budget on today's list until their authors update them.
+const overBudget = decks.filter((d) => d && d.points > BUDGET);
+overBudget.forEach((d) => console.warn(`  hidden: ${d.name} by ${d.author} is ${d.points} points on the current list`));
+decks.splice(0, decks.length, ...decks.filter((d) => d && d.points <= BUDGET));
 const byUpdated = (a, b) => b.updated.localeCompare(a.updated) || (b.views || 0) - (a.views || 0);
 decks.sort((a, b) => Number(b.pinned) - Number(a.pinned) || byUpdated(a, b));
 

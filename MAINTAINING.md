@@ -57,7 +57,11 @@ The council posts its changes on canadianhighlander.ca the day before they take 
    - Run `await firstPrinting(["New Card", ...])` in the push tab and paste the lines it returns.
    - **Always use the card's first printing.** Universes Beyond art is fine when it's the first or only printing. Skip promos, except where the promo is the true first printing (Mana Crypt).
 5. Search the pages for hard-coded mentions of the changed cards: `grep -rn "Card Name" src --include=*.njk --include=*.json`. Fix any copy that quotes the old value.
-6. Re-run the deck spend. Either do a full refresh (B below) or run `npm run decks` on the existing snapshot, so every deck's spend uses the new points.
+6. Re-run the deck spend so every deck uses the new points.
+   - **Full refresh (B below):** best once Moxfield has picked up the new list, usually a day or two after the update.
+   - **Quick re-base:** run `npm run decks` on the existing snapshot. First add the old list to `scripts/moxfield-raw.json` as `"pointsAtSnapshot": {"Card": points, ...}` (from `git show HEAD:src/_data/points.json`), so Moxfield's old totals get re-based. A fresh snapshot replaces the file and drops it.
+   - Decks that end up over ten points are hidden automatically (the script logs them) until their authors update them and a later snapshot picks that up.
+7. The home page's top bar, its most-expensive-cards row and wording, and the Build page sandbox all read from `points.json`, so they update on their own. The story page's 2026 chapter and source links are written by hand, so add a sentence and a link for each update.
 
 ### B. Refresh the deck pool
 

@@ -163,17 +163,18 @@ pageClass: home
 
 <section class="section section--felt pricelist">
   <div class="wrap">
+    {%- set big = points.list | minPoints(5) %}
     <div class="section__head section__head--split">
       <div>
         <p class="eyebrow">The points list</p>
         <h2 class="h2">The most expensive cards in the format</h2>
       </div>
-      <p class="section__lede">{{ points.list.length }} cards cost points. These seven cost five or more. Pick one and build the rest of your deck around it. See all {{ points.list.length }} on the <a href="{{ site.official.points }}">official list</a>, or try spending ten in the <a href="/build/#points">build guide</a>.</p>
+      <p class="section__lede">{{ points.list.length }} cards cost points. These {{ big.length | numWord }} cost five or more. Pick one and build the rest of your deck around it. See all {{ points.list.length }} on the <a href="{{ site.official.points }}">official list</a>, or try spending ten in the <a href="/build/#points">build guide</a>.</p>
     </div>
-    <div class="pricelist__row">
-      {%- for c in points.list %}{% if c.points >= 5 %}
+    <div class="pricelist__row" style="--n: {{ big.length }}">
+      {%- for c in big %}
       <a class="pricelist__card" href="{{ c.name | scryfallLink }}" rel="noopener">{{ mtgcard(c.name, c.points, "normal") }}<span class="pricelist__name">{{ c.name }}</span></a>
-      {%- endif %}{% endfor %}
+      {%- endfor %}
     </div>
     <p class="pricelist__note mono">Values as of the {{ points.asOfLabel }}. The next update is <a href="{{ site.official.articles }}">{{ site.nextPointsUpdate | longDate }}</a>.</p>
   </div>
