@@ -9,37 +9,21 @@ pageClass: home
   <div class="hero__lamp" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow">Canadian Highlander · a Magic: The Gathering format</p>
-      <h1 class="hero__title">Black Lotus is<br><em>legal here.</em></h1>
-      <p class="hero__lede">So is Time Walk, and so are the Moxen. Canadian Highlander is a 100-card, one-of-each format from Victoria, BC, and every deck gets ten points to spend on the most powerful cards Magic ever printed. What you buy with yours is up to you.</p>
+      <p class="eyebrow">Canadian Highlander · 100-card singleton Magic</p>
+      <h1 class="hero__title">Every card you've ever loved <em>is playable here.</em></h1>
+      <p class="hero__lede">Canadian Highlander is one-on-one Magic with 100-card singleton decks, and nearly every card from more than thirty years of Magic is legal. Dig out your old favourites and bring them to a tournament this weekend.</p>
       <div class="hero__actions">
-        <a class="btn btn--brass" href="/learn/">Learn the format</a>
-        <a class="link-arrow" href="/play/">Find a game this weekend <span aria-hidden="true">→</span></a>
+        <a class="btn btn--brass" href="/decks/">Pick your first deck</a>
+        <a class="link-arrow" href="/learn/">How it works <span aria-hidden="true">→</span></a>
       </div>
+      <p class="hero__proof mono">{{ play.discordMembers }}+ players on the Discord · Free tournaments every weekend</p>
     </div>
-    <figure class="showcase" aria-label="Black Lotus, Time Walk and Mox Sapphire">
-      <div class="showcase__card showcase__card--back2">{{ mtgcard("Mox Sapphire", null, "normal", true) }}</div>
-      <div class="showcase__card showcase__card--back1">{{ mtgcard("Time Walk", null, "normal", true) }}</div>
-      <div class="showcase__card showcase__card--front">{{ mtgcard("Black Lotus", null, "normal", true) }}</div>
+    {%- set fan = ["Lightning Bolt", "Snapcaster Mage", "Ragavan, Nimble Pilferer"] %}
+    <figure class="showcase" aria-label="Lightning Bolt from 1993, Snapcaster Mage from 2011 and Ragavan from 2021">
+      <div class="showcase__card showcase__card--back2">{{ mtgcard(fan[0], null, "normal", true) }}<span class="showcase__year mono">{{ (fan[0] | cardMeta).year }}</span></div>
+      <div class="showcase__card showcase__card--back1">{{ mtgcard(fan[2], null, "normal", true) }}<span class="showcase__year mono">{{ (fan[2] | cardMeta).year }}</span></div>
+      <div class="showcase__card showcase__card--front">{{ mtgcard(fan[1], null, "normal", true) }}<span class="showcase__year mono">{{ (fan[1] | cardMeta).year }}</span></div>
     </figure>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="ticker" data-countdown="{{ site.nextPointsUpdate }}">
-      <a class="ticker__cell" href="{{ site.official.articles }}">
-        <span class="ticker__k">Next points update</span>
-        <span class="ticker__v"><time datetime="{{ site.nextPointsUpdate }}">{{ site.nextPointsUpdate | longDate }}</time> <span class="ticker__count" data-countdown-out></span> <span class="ext" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="ticker__cell ticker__cell--wide" href="{{ site.official.articles }}">
-        <span class="ticker__k">Latest points change</span>
-        <span class="ticker__v">The {{ points.asOfLabel }}, explained by the council <span class="ext" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="ticker__cell" href="{{ site.official.points }}">
-        <span class="ticker__k">Official points list</span>
-        <span class="ticker__v">{{ points.list.length }} cards cost points <span class="ext" aria-hidden="true">↗</span></span>
-      </a>
-    </div>
   </div>
 </section>
 
@@ -57,8 +41,8 @@ pageClass: home
       </div>
       <div class="hook__text">
         <p class="hook__n mono">01</p>
-        <h3 class="hook__t">Your favourite old cards are playable again.</h3>
-        <p>Time Walk, the Moxen, Mana Drain. Cards most people only ever see in binders get sleeved up and cast here every week.</p>
+        <h3 class="hook__t">The most powerful cards ever printed are legal too.</h3>
+        <p>Time Walk, the Moxen and Mana Drain are cards most people only ever see in binders. Here they get sleeved up and cast every week, and the points list keeps every deck on even footing.</p>
         {{ quote(quotes.nonsense) }}
         <a class="link-arrow hook__more" href="{{ site.official.points }}">See what everything costs <span aria-hidden="true" class="ext">↗</span></a>
       </div>
@@ -176,7 +160,20 @@ pageClass: home
       <a class="pricelist__card" href="{{ c.name | scryfallLink }}" rel="noopener">{{ mtgcard(c.name, c.points, "normal") }}<span class="pricelist__name">{{ c.name }}</span></a>
       {%- endfor %}
     </div>
-    <p class="pricelist__note mono">Values as of the {{ points.asOfLabel }}. The next update is <a href="{{ site.official.articles }}">{{ site.nextPointsUpdate | longDate }}</a>.</p>
+    <div class="ticker ticker--pricelist" data-countdown="{{ site.nextPointsUpdate }}">
+      <a class="ticker__cell" href="{{ site.official.articles }}">
+        <span class="ticker__k">Next points update</span>
+        <span class="ticker__v"><time datetime="{{ site.nextPointsUpdate }}">{{ site.nextPointsUpdate | longDate }}</time> <span class="ticker__count" data-countdown-out></span> <span class="ext" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="ticker__cell ticker__cell--wide" href="{{ site.official.articles }}">
+        <span class="ticker__k">Latest points change</span>
+        <span class="ticker__v">The {{ points.asOfLabel }}, explained by the council <span class="ext" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="ticker__cell" href="{{ site.official.points }}">
+        <span class="ticker__k">Official points list</span>
+        <span class="ticker__v">{{ points.list.length }} cards cost points <span class="ext" aria-hidden="true">↗</span></span>
+      </a>
+    </div>
   </div>
 </section>
 

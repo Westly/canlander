@@ -190,7 +190,7 @@ em { font-style: italic; }
 .mobile-nav a { display: block; padding: .8rem 0; border-bottom: 1px solid var(--hair); text-decoration: none; font-family: var(--serif); font-size: 1.35rem; }
 
 /* Hero -------------------------------------------------------------------- */
-.hero { position: relative; padding: clamp(3.5rem, 8vw, 6.5rem) 0 2.5rem; isolation: isolate; overflow-x: clip; }
+.hero { position: relative; padding: clamp(3.5rem, 8vw, 6.5rem) 0 clamp(1.5rem, 4vw, 3rem); isolation: isolate; overflow-x: clip; }
 .hero__lamp {
   position: absolute; z-index: -1; pointer-events: none;
   left: 50%; top: -30%; width: min(1500px, 140vw); height: 120%;
@@ -203,14 +203,17 @@ em { font-style: italic; }
   font-family: var(--serif);
   font-variation-settings: "opsz" 144, "SOFT" 20, "WONK" 0;
   font-weight: 380;
-  font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5.1rem);
+  font-size: clamp(2.4rem, 1.2rem + 3.9vw, 4.4rem);
   line-height: .98;
   letter-spacing: -.028em;
   margin-bottom: 1.75rem;
+  text-wrap: balance;
 }
-.hero__title em { color: var(--brass-hi); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-weight: 360; }
+.hero__title em { display: block;  color: var(--brass-hi); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-weight: 360; }
 .hero__lede { max-width: 34rem; font-size: 1.12rem; color: var(--parchment-2); margin-bottom: 2.25rem; }
 .hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.6rem; }
+.hero__proof { margin: 2rem 0 0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--parchment-3); line-height: 1.8; }
+.ticker--pricelist { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 
 /* Real cards (Scryfall) */
 .mtg { position: relative; margin: 0; aspect-ratio: 488 / 680; border-radius: 4.75% / 3.5%; background: #0b0a08; box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 16px 34px -14px rgba(0,0,0,.9), 0 2px 6px rgba(0,0,0,.55); }
@@ -668,9 +671,15 @@ a.ticker__v:hover { color: var(--brass-hi); }
 .showcase::before { content: ""; position: absolute; inset: 8% 4% 0; background: radial-gradient(closest-side, rgba(230,198,130,.22), transparent 75%); filter: blur(10px); }
 .showcase__card { position: absolute; width: 60%; top: 6%; left: 20%; transition: transform .8s var(--ease); }
 .showcase__card .mtg { box-shadow: 0 30px 60px -20px rgba(0,0,0,.95), 0 4px 12px rgba(0,0,0,.6); }
-.showcase__card--back2 { transform: translate(-30%, 6%) rotate(-12deg); filter: brightness(.7) saturate(.85); }
-.showcase__card--back1 { transform: translate(30%, 6%) rotate(12deg); filter: brightness(.75) saturate(.85); }
+.showcase__card--back2 { transform: translate(-30%, 6%) rotate(-12deg); }
+.showcase__card--back2 .mtg { filter: brightness(.7) saturate(.85); }
+.showcase__card--back1 { transform: translate(30%, 6%) rotate(12deg); }
+.showcase__card--back1 .mtg { filter: brightness(.75) saturate(.85); }
 .showcase__card--front { transform: translateY(0) rotate(-1deg); z-index: 2; }
+.showcase__year { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); z-index: 3; padding: .3rem .65rem; border-radius: 999px; font-size: .78rem; letter-spacing: .08em; color: #1a140b; background: radial-gradient(circle at 35% 30%, var(--brass-hi), var(--brass) 60%, var(--brass-lo)); border: 2px solid #0f0d0b; box-shadow: 0 4px 10px rgba(0,0,0,.55); }
+.showcase__card--back2 .showcase__year, .showcase__card--back1 .showcase__year { background: #2a251d; color: var(--parchment-2); }
+.showcase__card--back2 .showcase__year { left: 24%; }
+.showcase__card--back1 .showcase__year { left: 76%; }
 .showcase:hover .showcase__card--back2 { transform: translate(-36%, 4%) rotate(-15deg); }
 .showcase:hover .showcase__card--back1 { transform: translate(36%, 4%) rotate(15deg); }
 .showcase:hover .showcase__card--front { transform: translateY(-3%) rotate(0deg); }
