@@ -18,11 +18,10 @@ pageClass: home
       </div>
       <p class="hero__proof mono">{{ play.discordMembers }}+ players on the Discord · Free tournaments every weekend</p>
     </div>
-    {%- set fan = ["Lightning Bolt", "Snapcaster Mage", "Ragavan, Nimble Pilferer"] %}
-    <figure class="showcase" aria-label="Lightning Bolt from 1993, Snapcaster Mage from 2011 and Ragavan from 2021">
-      <div class="showcase__card showcase__card--back2">{{ mtgcard(fan[0], null, "normal", true) }}<span class="showcase__year mono">{{ (fan[0] | cardMeta).year }}</span></div>
-      <div class="showcase__card showcase__card--back1">{{ mtgcard(fan[2], null, "normal", true) }}<span class="showcase__year mono">{{ (fan[2] | cardMeta).year }}</span></div>
-      <div class="showcase__card showcase__card--front">{{ mtgcard(fan[1], null, "normal", true) }}<span class="showcase__year mono">{{ (fan[1] | cardMeta).year }}</span></div>
+    <figure class="showcase" aria-label="Black Lotus, Mox Pearl and Time Walk">
+      <div class="showcase__card showcase__card--back2">{{ mtgcard("Black Lotus", null, "normal", true) }}</div>
+      <div class="showcase__card showcase__card--back1">{{ mtgcard("Time Walk", null, "normal", true) }}</div>
+      <div class="showcase__card showcase__card--front">{{ mtgcard("Mox Pearl", null, "normal", true) }}</div>
     </figure>
   </div>
 </section>
